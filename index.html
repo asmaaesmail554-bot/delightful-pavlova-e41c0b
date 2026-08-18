@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>اختبار المهارات قبل الأكاديمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-top:#eaf6ff;
+    --bg-bottom:#fdf6e3;
+    --primary:#ff6b6b;
+    --primary-dark:#e6534f;
+    --secondary:#3dbdb5;
+    --yellow:#ffcf3d;
+    --purple:#a78bfa;
+    --ink:#2d3142;
+    --muted:#6b7280;
+    --success:#22c55e;
+    --danger:#ef4444;
+    --card:#ffffff;
+    --radius:22px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Cairo',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Baloo Bhaijaan 2',sans-serif;}
+  #app{
+    max-width:720px;
+    margin:0 auto;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    padding:16px;
+    position:relative;
+  }
+  button{font-family:inherit; cursor:pointer; border:none; outline:none;}
+  button:focus-visible, .chip:focus-visible, .option-btn:focus-visible{ outline:3px solid var(--purple); outline-offset:2px; }
+
+  /* decorative blobs */
+  .bg-blob{position:fixed; border-radius:50%; opacity:.35; filter:blur(2px); z-index:0; pointer-events:none;}
+  .blob1{width:220px;height:220px;background:var(--yellow);top:-60px;right:-60px;}
+  .blob2{width:180px;height:180px;background:var(--secondary);bottom:-50px;left:-60px;opacity:.25;}
+
+  /* ===== START SCREEN ===== */
+  .start-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:1; padding:20px 8px;}
+  .logo-row{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;}
+  .mascot{font-size:64px; display:inline-block; animation:float 3s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-10px) rotate(4deg);}}
+  .title{font-size:26px; font-weight:800; color:var(--primary-dark); margin:6px 0 2px;}
+  .subtitle{font-size:15px; color:var(--muted); margin:0 0 22px; max-width:480px; line-height:1.9;}
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px rgba(45,49,66,.10);
+    padding:26px 22px;
+    width:100%;
+    max-width:420px;
+  }
+  .field-label{font-weight:700; font-size:15px; margin-bottom:10px; display:block; color:var(--ink);}
+  .name-input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:16px;
+    border:2px solid #eef0f4;
+    background:#f9fafb;
+    font-family:'Cairo',sans-serif;
+    font-size:18px;
+    font-weight:700;
+    text-align:center;
+    color:var(--ink);
+    transition:border-color .15s;
+  }
+  .name-input:focus{border-color:var(--secondary); background:#fff;}
+  .start-btn{
+    margin-top:18px;
+    width:100%;
+    padding:15px;
+    border-radius:18px;
+    background:var(--primary);
+    color:#fff;
+    font-family:'Baloo Bhaijaan 2',sans-serif;
+    font-size:19px;
+    font-weight:700;
+    box-shadow:0 8px 0 var(--primary-dark);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .start-btn:active{transform:translateY(6px); box-shadow:0 2px 0 var(--primary-dark);}
+  .start-btn:disabled{background:#d1d5db; box-shadow:0 8px 0 #b9bec7; cursor:not-allowed;}
+  .hint{font-size:12.5px; color:var(--muted); margin-top:10px;}
+  .badges-preview{display:flex; gap:10px; justify-content:center; margin-top:22px; font-size:26px;}
+  .badges-preview span{animation:pop 2.4s ease-in-out infinite;}
+  .badges-preview span:nth-child(2){animation-delay:.2s;}
+  .badges-preview span:nth-child(3){animation-delay:.4s;}
+  .badges-preview span:nth-child(4){animation-delay:.6s;}
+  @keyframes pop{0%,100%{transform:scale(1);} 50%{transform:scale(1.18);}}
+
+  /* ===== HEADER / NAV ===== */
+  .topbar{z-index:1; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;}
+  .icon-btn{
+    width:44px;height:44px; border-radius:14px; background:#fff; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+    box-shadow:0 4px 0 rgba(45,49,66,.12);
+  }
+  .icon-btn:active{transform:translateY(3px); box-shadow:none;}
+  .child-chip{
+    background:#fff; border-radius:16px; padding:8px 16px; font-weight:800; font-size:14px;
+    box-shadow:0 4px 0 rgba(45,49,66,.10); display:flex; align-items:center; gap:8px;
+  }
+  .child-chip .m{font-size:18px;}
+  .progress-wrap{z-index:1; margin-bottom:6px;}
+  .progress-bar-bg{background:#fff; border-radius:999px; height:14px; overflow:hidden; box-shadow:inset 0 2px 4px rgba(0,0,0,.08);}
+  .progress-bar-fill{height:100%; background:linear-gradient(90deg, var(--secondary), var(--primary)); border-radius:999px; transition:width .35s ease;}
+  .progress-label{font-size:12.5px; color:var(--muted); text-align:center; margin-top:6px; font-weight:700;}
+
+  /* dot navigator */
+  .dots-row{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:12px 0 4px; z-index:1;}
+  .dot{
+    width:22px;height:22px;border-radius:50%; background:#e5e7eb; color:#9ca3af; font-size:10px;
+    display:flex;align-items:center;justify-content:center; font-weight:800; border:2px solid transparent;
+  }
+  .dot.current{border-color:var(--purple); transform:scale(1.15);}
+  .dot.correct{background:var(--success); color:#fff;}
+  .dot.wrong{background:var(--danger); color:#fff;}
+
+  /* ===== QUESTION CARD ===== */
+  .q-area{flex:1; display:flex; flex-direction:column; z-index:1;}
+  .q-card{
+    background:var(--card); border-radius:var(--radius); padding:22px 20px 26px;
+    box-shadow:0 10px 30px rgba(45,49,66,.10); flex:1; display:flex; flex-direction:column;
+    animation:slideIn .25s ease;
+  }
+  @keyframes slideIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  .q-meta{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .q-number{
+    background:var(--yellow); color:#7a5200; font-weight:800; font-size:13px;
+    padding:5px 14px; border-radius:999px;
+  }
+  .type-badge{font-size:12px; color:var(--muted); font-weight:700; background:#f3f4f6; padding:5px 12px; border-radius:999px;}
+  .sound-btn{
+    background:var(--secondary); color:#fff; border-radius:14px; padding:9px 14px; font-weight:800; font-size:13.5px;
+    display:inline-flex; align-items:center; gap:6px; box-shadow:0 4px 0 #2b968f; margin-bottom:12px; align-self:flex-start;
+  }
+  .sound-btn:active{transform:translateY(3px); box-shadow:none;}
+  .visual-area{display:flex; align-items:center; justify-content:center; gap:14px; min-height:76px; margin-bottom:10px; flex-wrap:wrap;}
+  .visual-emoji{font-size:54px; line-height:1;}
+  .visual-letter{font-size:64px; font-weight:800; font-family:'Baloo Bhaijaan 2',sans-serif; color:var(--purple);}
+  .shape{display:inline-block;}
+  .shape-circle{border-radius:50%;}
+  .shape-square, .shape-rectangle{border-radius:10px;}
+  .shape-triangle{width:0;height:0; background:transparent !important;}
+  .shape-label{font-size:12px; text-align:center; margin-top:6px; font-weight:700; color:var(--muted);}
+  .shape-col{display:flex; flex-direction:column; align-items:center;}
+  .box-scene{
+    width:150px;height:110px; border:4px dashed #c7a06b; border-radius:14px; background:#fdf3e2;
+    display:flex; align-items:center; justify-content:center; font-size:40px; position:relative;
+  }
+  .box-scene:after{content:'📦'; position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; font-size:70px; z-index:-1; opacity:.9;}
+  .box-real{position:relative; width:170px; height:130px; display:flex; align-items:center; justify-content:center;}
+  .box-real .box-emoji{font-size:120px; line-height:1; filter:drop-shadow(0 6px 6px rgba(0,0,0,.12));}
+  .box-real .ball-inside{position:absolute; left:50%; top:56%; transform:translate(-50%,-50%); font-size:32px; z-index:1;}
+  .count-grid{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; font-size:36px;}
+  .pairs-grid{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center;}
+  .pair-box{display:flex; gap:2px; background:#f3f4f6; padding:6px 8px; border-radius:12px; font-size:30px;}
+  .single-box{background:#fff3cd; padding:6px 10px; border-radius:12px; font-size:30px; border:2px dashed var(--yellow);}
+
+  .prompt-text{font-size:19px; font-weight:700; text-align:center; line-height:1.8; margin:6px 0 18px; color:var(--ink);}
+
+  /* choice options */
+  .options{display:flex; flex-direction:column; gap:12px; margin-top:auto;}
+  .option-btn{
+    background:#f9fafb; border:2.5px solid #eef0f4; border-radius:16px; padding:15px 18px;
+    font-size:16.5px; font-weight:700; text-align:center; color:var(--ink); transition:all .12s;
+  }
+  .option-btn:active{transform:scale(.98);}
+  .option-btn.opt-correct{background:#dcfce7; border-color:var(--success); color:#166534;}
+  .option-btn.opt-wrong{background:#fee2e2; border-color:var(--danger); color:#991b1b;}
+  .options-shapes{flex-direction:row; gap:14px;}
+  .option-btn-shape{flex:1; display:flex; align-items:center; justify-content:center; min-height:88px; padding:10px;}
+  .bool-row{display:flex; gap:14px; margin-top:auto;}
+  .bool-row .option-btn{flex:1; font-size:18px; padding:20px;}
+
+  /* feedback */
+  .feedback-area{min-height:44px; display:flex; align-items:center; justify-content:center; margin-top:14px;}
+  .badge-pop{font-size:40px; animation:badgePop .6s ease;}
+  @keyframes badgePop{0%{transform:scale(0) rotate(-20deg); opacity:0;} 60%{transform:scale(1.3) rotate(8deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+  .wrong-text{color:var(--danger); font-weight:800; font-size:20px; font-family:'Baloo Bhaijaan 2',sans-serif; animation:shake .4s ease;}
+  @keyframes shake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);} 40%{transform:translateX(8px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(6px);}}
+
+  /* drag & drop */
+  .zones-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;}
+  .zone{
+    min-width:78px; min-height:64px; border:3px dashed #cbd5e1; border-radius:16px; background:#f8fafc;
+    display:flex; align-items:center; justify-content:center; padding:8px; flex-direction:column; gap:4px;
+  }
+  .zone.filled{border-style:solid; background:#fff;}
+  .zone-label{font-size:12px; color:var(--muted); font-weight:700;}
+  .chips-tray{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:14px; background:#f3f4f6; border-radius:16px; margin-bottom:8px; min-height:60px;}
+  .chip{
+    touch-action:none; user-select:none; background:#fff; border:2.5px solid var(--purple); color:var(--ink);
+    border-radius:14px; padding:12px 16px; font-weight:800; font-size:16px; box-shadow:0 4px 0 #8b6fe0;
+    cursor:grab;
+  }
+  .chip:active{cursor:grabbing;}
+  .chip.dragging{box-shadow:0 10px 20px rgba(0,0,0,.25); opacity:.95;}
+  .drag-hint{text-align:center; font-size:12.5px; color:var(--muted); margin-bottom:10px;}
+
+  /* nav footer */
+  .nav-footer{display:flex; gap:10px; margin-top:14px; z-index:1;}
+  .nav-btn{
+    flex:1; padding:14px; border-radius:16px; font-weight:800; font-size:15px;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .nav-prev{background:#fff; color:var(--ink); box-shadow:0 4px 0 #dfe1e6;}
+  .nav-next{background:var(--primary); color:#fff; box-shadow:0 4px 0 var(--primary-dark);}
+  .nav-btn:active{transform:translateY(3px); box-shadow:none;}
+  .nav-btn:disabled{opacity:.45; cursor:not-allowed;}
+  .restart-mini{background:var(--yellow); color:#7a5200; box-shadow:0 4px 0 #d1a615; flex:0 0 auto; padding:14px 16px;}
+
+  /* ===== RESULT SCREEN ===== */
+  .result-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:1; padding:10px;}
+  .trophy{font-size:80px; animation:trophyIn .5s ease;}
+  @keyframes trophyIn{0%{transform:scale(0) rotate(-30deg);} 70%{transform:scale(1.15) rotate(6deg);} 100%{transform:scale(1) rotate(0);}}
+  .result-name{font-size:22px; font-weight:800; color:var(--primary-dark); margin:8px 0 2px;}
+  .result-sub{color:var(--muted); font-size:14px; margin-bottom:22px;}
+  .stats-row{display:flex; gap:12px; width:100%; max-width:420px; margin-bottom:18px;}
+  .stat-card{flex:1; background:#fff; border-radius:18px; padding:16px 10px; box-shadow:0 8px 20px rgba(45,49,66,.08);}
+  .stat-num{font-size:26px; font-weight:800; font-family:'Baloo Bhaijaan 2',sans-serif;}
+  .stat-label{font-size:12px; color:var(--muted); font-weight:700; margin-top:4px;}
+  .stat-correct .stat-num{color:var(--success);}
+  .stat-wrong .stat-num{color:var(--danger);}
+  .stat-percent .stat-num{color:var(--purple);}
+  .ring-wrap{position:relative; width:150px; height:150px; margin:6px auto 22px;}
+  .ring-percent{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column;}
+  .ring-percent b{font-size:30px; font-family:'Baloo Bhaijaan 2',sans-serif; color:var(--ink);}
+  .ring-percent span{font-size:11px; color:var(--muted); font-weight:700;}
+  .result-badges{font-size:24px; margin-bottom:20px; display:flex; gap:8px;}
+  .result-actions{display:flex; gap:12px; width:100%; max-width:420px;}
+  .result-actions button{flex:1; padding:15px; border-radius:16px; font-weight:800; font-size:15px;}
+  .btn-restart{background:var(--primary); color:#fff; box-shadow:0 6px 0 var(--primary-dark);}
+  .btn-home{background:#fff; color:var(--ink); box-shadow:0 6px 0 #dfe1e6;}
+  .result-actions button:active{transform:translateY(4px); box-shadow:none;}
+
+  @media (max-width:380px){
+    .visual-emoji{font-size:44px;}
+    .prompt-text{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-blob blob1"></div>
+<div class="bg-blob blob2"></div>
+<div id="app"></div>
+
+<script>
+/* ============ DATA ============ */
+const QUESTIONS = [
+  { id:1, type:'choice', chirp:true,
+    visual:{type:'emoji', content:'🌳🌻'},
+    prompt:'استمعي/استمع جيدًا... الصوت الذي سمعته هو صوت....',
+    options:['عصفور 🐦','ديك 🐓','هاتف ☎️'], correct:0 },
+  { id:2, type:'bool',
+    visual:{type:'emoji', content:'🖊️'},
+    prompt:'كلمة "قَلَمُ" تتكون من ثلاثة مقاطع صوتية: (قَ - لَ - مُ)', correct:true },
+  { id:3, type:'choice',
+    visual:{type:'emoji', content:'💵'},
+    prompt:'إذا أضفنا صوت حرف (مـ) في أول كلمة "...ال"، نحصل على كلمة....',
+    options:['مال','نار','دار'], correct:0 },
+  { id:4, type:'order',
+    visual:{type:'emoji', content:'🐟'},
+    prompt:'رتب المقطعين الصوتيين التاليين لتكوين كلمة "سمك"',
+    chips:[{id:'c1',label:'مك'},{id:'c2',label:'س'}],
+    zones:[{id:'z0'},{id:'z1'}],
+    correctSequence:['c2','c1'] },
+  { id:5, type:'choice',
+    visual:{type:'emoji', content:'🧴'},
+    prompt:'إذا استبدلنا الصوت الأول في كلمة "بيت" نحصل على....',
+    options:['زيت','وردة','كتاب'], correct:0 },
+  { id:6, type:'choice',
+    visual:{type:'emoji', content:'📖🧒'},
+    prompt:'الكلمة التي تتشابه في نهايتها مع كلمة "كتاب" هي....',
+    options:['باب','شجرة','قلم'], correct:0 },
+  { id:7, type:'choice', visual:null,
+    prompt:'أي هذه الكلمات تبدأ بحرف "س"....',
+    options:['صنبور','قطة','سمكة'], correct:2 },
+  { id:8, type:'bool',
+    visual:{type:'letter', content:'مـ'},
+    prompt:'شكل حرف "مـ" في أوله يشبه دائرة صغيرة....', correct:true },
+  { id:9, type:'order',
+    visual:{type:'emoji', content:'🌙'},
+    prompt:'رتب الحروف التالية لتكوين كلمة "قمر"',
+    chips:[{id:'c1',label:'م'},{id:'c2',label:'ق'},{id:'c3',label:'ر'}],
+    zones:[{id:'z0'},{id:'z1'},{id:'z2'}],
+    correctSequence:['c2','c1','c3'] },
+  { id:10, type:'choice', visual:null,
+    prompt:'الحرف الذي يشبه حرف "ب"، ولكن له نقطتان فوقه هو...',
+    options:['حرف "ت"','حرف "ر"','حرف "ج"'], correct:0 },
+  { id:11, type:'choice', visual:null,
+    prompt:'حرف "مـ" في كلمة "شمس"، يقع في...',
+    options:['أول الكلمة','وسط الكلمة','آخر الكلمة'], correct:1 },
+  { id:12, type:'match', visual:null,
+    prompt:'طابقي/طابق كل صورة مع الحرف الذي يبدأ به اسمها',
+    zones:[{id:'ت',label:'حرف "ت"'},{id:'ن',label:'حرف "ن"'},{id:'و',label:'حرف "و"'}],
+    chips:[{id:'c1',label:'🍎 تفاحة',correctZone:'ت'},{id:'c2',label:'🐝 نحلة',correctZone:'ن'},{id:'c3',label:'🌹 وردة',correctZone:'و'}] },
+  { id:13, type:'choice',
+    visual:{type:'shapes', items:[{shape:'circle', color:'#ef4444', size:70}]},
+    prompt:'الكرة التي أمامك لونها....',
+    options:['أصفر','أزرق','أحمر'], correct:2 },
+  { id:14, type:'bool',
+    visual:{type:'shapes', items:[{shape:'square', color:'#93c5fd', size:60, label:'فاتح'},{shape:'square', color:'#1e3a8a', size:60, label:'غامق'}]},
+    prompt:'اللون الأزرق الفاتح هو نفس لون الأزرق الغامق', correct:false },
+  { id:15, type:'match', visual:null,
+    prompt:'صنّفي/صنّف كل ثمرة مع لونها',
+    zones:[{id:'أصفر',label:'أصفر 🟨'},{id:'أحمر',label:'أحمر 🟥'},{id:'أزرق',label:'أزرق 🟦'}],
+    chips:[{id:'c1',label:'🍋 ليمون',correctZone:'أصفر'},{id:'c2',label:'🍓 فراولة',correctZone:'أحمر'},{id:'c3',label:'🫐 توت أزرق',correctZone:'أزرق'}] },
+  { id:16, type:'choice', visual:null,
+    prompt:'أي شكل من هذه الأشكال لونه أصفر؟',
+    options:['🟦 مربع أزرق','🎈 بالونة حمراء','🍌 موزة صفراء'], correct:2 },
+  { id:17, type:'bool',
+    visual:{type:'emoji', content:'🍎 🍓'},
+    prompt:'التفاحة والفراولة لونهما أحمر', correct:true },
+  { id:18, type:'choice',
+    visual:{type:'shapes', items:[{shape:'square', color:'#93c5fd', size:60, label:'الأول'},{shape:'square', color:'#1e3a8a', size:60, label:'الثاني'}]},
+    prompt:'المربع غامق اللون هو...',
+    options:['المربع الأول','المربع الثاني'], correct:1 },
+  { id:19, type:'choice', visual:null,
+    prompt:'أي من الأشكال التالية هو شكل الدائرة؟',
+    options:[{shape:'circle', color:'#a78bfa', size:52},{shape:'rectangle', color:'#a78bfa', size:52},{shape:'triangle', color:'#a78bfa', size:52}], correct:0 },
+  { id:20, type:'bool',
+    visual:{type:'shapes', items:[{shape:'rectangle', color:'#34d399', size:70}]},
+    prompt:'المستطيل له ثلاثة أضلاع فقط', correct:false },
+  { id:21, type:'match', visual:null,
+    prompt:'طابقي/طابق كل شكل هندسي بما يشبهه في البيئة المحيطة',
+    zones:[{id:'مربع',label:'⬛ مربع'},{id:'دائرة',label:'⚪ دائرة'},{id:'مثلث',label:'🔺 مثلث'}],
+    chips:[{id:'c1',label:'🪟 نافذة مربعة',correctZone:'مربع'},{id:'c2',label:'🕐 ساعة حائط دائرية',correctZone:'دائرة'},{id:'c3',label:'🍕 قطعة بيتزا',correctZone:'مثلث'}] },
+  { id:22, type:'choice', visual:null,
+    prompt:'أي من الأشكال التالية يمثل المستطيل؟',
+    options:[{shape:'square', color:'#f472b6', size:52},{shape:'rectangle', color:'#f472b6', size:52},{shape:'triangle', color:'#f472b6', size:52}], correct:1 },
+  { id:23, type:'choice',
+    visual:{type:'boxReal', content:'🔴'},
+    prompt:'أين تقع الكرة؟',
+    options:['داخل الصندوق','خارج الصندوق','بجانب الصندوق'], correct:0 },
+  { id:24, type:'choice',
+    visual:{type:'emoji', content:'🚗'},
+    prompt:'أي شكل هندسي يشبه عجلة السيارة؟',
+    options:['الدائرة','المثلث','المربع'], correct:0 },
+  { id:25, type:'choice',
+    visual:{type:'count', emoji:'🍓', count:4},
+    prompt:'عدد حبات الفراولة....',
+    options:['2','6','4'], correct:2 },
+  { id:26, type:'order', visual:null,
+    prompt:'رتّبي/رتّب الأرقام تصاعديًا من الأصغر إلى الأكبر',
+    chips:[{id:'c1',label:'٤'},{id:'c2',label:'٢'},{id:'c3',label:'١'},{id:'c4',label:'٣'}],
+    zones:[{id:'z0'},{id:'z1'},{id:'z2'},{id:'z3'}],
+    correctSequence:['c3','c2','c4','c1'] },
+  { id:27, type:'choice',
+    visual:{type:'pairs', emoji:'🐔', count:7},
+    prompt:'عدّي/عدّ الدجاجات، ثم اختاري/اختر: عددهم زوجي أم فردي؟',
+    options:['زوجي','فردي'], correct:1 },
+  { id:28, type:'match', visual:null,
+    prompt:'طابقي/طابق النجوم بعددها الصحيح',
+    zones:[{id:'2',label:'مربع رقم "٢"'},{id:'3',label:'مربع رقم "٣"'},{id:'5',label:'مربع رقم "٥"'}],
+    chips:[{id:'c1',label:'⭐⭐',correctZone:'2'},{id:'c2',label:'⭐⭐⭐',correctZone:'3'},{id:'c3',label:'⭐⭐⭐⭐⭐',correctZone:'5'}] },
+  { id:29, type:'choice',
+    visual:{type:'emoji', content:'٣ - ١ - ٢'},
+    prompt:'الترتيب الصحيح تنازليًا لهذه الأرقام (٣، ١، ٢) هو....',
+    options:['(١، ٢، ٣)','(١، ٣، ٢)','(٣، ٢، ١)'], correct:2 },
+  { id:30, type:'choice',
+    visual:{type:'pairs', emoji:'🦆', count:8},
+    prompt:'صنّفي/صنّف الرقم "٨": فردي أم زوجي؟',
+    options:['فردي','زوجي'], correct:1 },
+];
+const TOTAL = QUESTIONS.length;
+const BADGE_EMOJIS = ['⭐','🏅','🏆','🌟','🎖️','💫','🥇','🎉'];
+
+/* ============ STATE ============ */
+let state = {
+  screen:'start',
+  name:'',
+  current:0,
+  answers:new Array(TOTAL).fill(null),
+  shuffles:{} // qid -> array of chip ids order for drag questions
+};
+
+function resetAnswers(){
+  state.answers = new Array(TOTAL).fill(null);
+  state.current = 0;
+  state.shuffles = {};
+}
+
+/* ============ AUDIO ============ */
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA';
+    u.rate = 0.92;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function playChirp(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    function chirp(t, f){
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(f, t);
+      osc.frequency.exponentialRampToValueAtTime(f*1.7, t+0.08);
+      osc.frequency.exponentialRampToValueAtTime(f*0.85, t+0.16);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t+0.2);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t); osc.stop(t+0.22);
+    }
+    chirp(now, 1700); chirp(now+0.26, 2100); chirp(now+0.52, 1850);
+  }catch(e){}
+}
+
+/* ============ HELPERS ============ */
+function shapeStyle(item){
+  const size = item.size || 60;
+  if(item.shape==='triangle'){
+    return `width:0;height:0;border-left:${size/2}px solid transparent;border-right:${size/2}px solid transparent;border-bottom:${size}px solid ${item.color};`;
+  }
+  let w = size, h = size;
+  if(item.shape==='rectangle'){ w = size*1.5; h = size*0.72; }
+  return `width:${w}px;height:${h}px;background:${item.color};`;
+}
+function renderVisual(v){
+  if(!v) return '';
+  if(v.type==='emoji') return `<div class="visual-area"><div class="visual-emoji">${v.content}</div></div>`;
+  if(v.type==='letter') return `<div class="visual-area"><div class="visual-letter">${v.content}</div></div>`;
+  if(v.type==='box') return `<div class="visual-area"><div class="box-scene">${v.content}</div></div>`;
+  if(v.type==='boxReal') return `<div class="visual-area"><div class="box-real"><span class="ball-inside">${v.content}</span><span class="box-emoji">📦</span></div></div>`;
+  if(v.type==='count'){
+    let cells='';
+    for(let i=0;i<v.count;i++) cells += `<span>${v.emoji}</span>`;
+    return `<div class="visual-area"><div class="count-grid">${cells}</div></div>`;
+  }
+  if(v.type==='pairs'){
+    const pairs = Math.floor(v.count/2);
+    const odd = v.count % 2;
+    let html='';
+    for(let i=0;i<pairs;i++) html += `<div class="pair-box">${v.emoji}${v.emoji}</div>`;
+    if(odd) html += `<div class="single-box">${v.emoji}</div>`;
+    return `<div class="visual-area"><div class="pairs-grid">${html}</div></div>`;
+  }
+  if(v.type==='shapes'){
+    let html = v.items.map(it=>{
+      const label = it.label ? `<div class="shape-label">${it.label}</div>` : '';
+      return `<div class="shape-col"><div class="shape shape-${it.shape}" style="${shapeStyle(it)}"></div>${label}</div>`;
+    }).join('');
+    return `<div class="visual-area">${html}</div>`;
+  }
+  return '';
+}
+function typeLabel(t){
+  return {choice:'اختر', bool:'صح أم خطأ', order:'رتّب بالسحب', match:'طابق بالسحب'}[t] || '';
+}
+function computeScore(){
+  let correct=0, wrong=0, unanswered=0;
+  state.answers.forEach(a=>{
+    if(a===null) unanswered++;
+    else if(a.correct) correct++;
+    else wrong++;
+  });
+  return {correct, wrong, unanswered, percent: Math.round((correct/TOTAL)*100)};
+}
+
+/* ============ RENDER: START ============ */
+function renderStart(){
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="start-wrap">
+      <div class="logo-row"><span class="mascot">🦉</span></div>
+      <h1 class="title">اختبار المهارات قبل الأكاديمية</h1>
+      <p class="subtitle">اختبار تفاعلي وممتع لأطفال الروضة، لتقييم المهارات الصوتية واللغوية والبصرية والعددية 🌈</p>
+      <div class="card">
+        <label class="field-label" for="childName">✏️ اكتب اسم الطفل</label>
+        <input id="childName" class="name-input" type="text" placeholder="اسم الطفل..." value="${state.name ? escapeHtml(state.name) : ''}">
+        <button class="start-btn" id="startBtn" ${state.name.trim()? '' : 'disabled'}>ابدأ الاختبار 🚀</button>
+        <div class="hint">سيتم عرض 30 سؤالًا متنوعًا مع مؤثرات صوتية ومكافآت 🎁</div>
+      </div>
+      <div class="badges-preview"><span>⭐</span><span>🏅</span><span>🏆</span><span>🌟</span></div>
+    </div>
+  `;
+  const input = document.getElementById('childName');
+  const btn = document.getElementById('startBtn');
+  input.addEventListener('input', ()=>{
+    state.name = input.value;
+    btn.disabled = !input.value.trim();
+  });
+  input.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter' && input.value.trim()) startTest();
+  });
+  btn.addEventListener('click', startTest);
+}
+function startTest(){
+  state.name = state.name.trim();
+  if(!state.name) return;
+  resetAnswers();
+  state.screen='test';
+  render();
+}
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+/* ============ RENDER: TEST ============ */
+function renderTest(){
+  const app = document.getElementById('app');
+  const idx = state.current;
+  const q = QUESTIONS[idx];
+  const ans = state.answers[idx];
+
+  let dotsHtml = '';
+  QUESTIONS.forEach((qq,i)=>{
+    const a = state.answers[i];
+    let cls = 'dot';
+    if(i===idx) cls += ' current';
+    if(a){ cls += a.correct ? ' correct' : ' wrong'; }
+    dotsHtml += `<div class="${cls}" data-jump="${i}">${i+1}</div>`;
+  });
+
+  app.innerHTML = `
+    <div class="topbar">
+      <button class="icon-btn" id="homeBtn" title="الصفحة الرئيسية">🏠</button>
+      <div class="child-chip"><span class="m">${lastFeedbackFace()}</span> ${escapeHtml(state.name)}</div>
+      <button class="icon-btn" id="restartBtn" title="إعادة الاختبار">🔄</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${((idx+1)/TOTAL)*100}%"></div></div>
+      <div class="progress-label">السؤال ${idx+1} من ${TOTAL}</div>
+    </div>
+    <div class="dots-row">${dotsHtml}</div>
+    <div class="q-area">
+      <div class="q-card" id="qCard">
+        <div class="q-meta">
+          <span class="q-number">سؤال ${idx+1}</span>
+          <span class="type-badge">${typeLabel(q.type)}</span>
+        </div>
+        ${q.chirp ? `<button class="sound-btn" id="chirpBtn">🔊 استمع للصوت</button>` : ''}
+        ${renderVisual(q.visual)}
+        <div class="prompt-text">
+          ${escapeHtml(q.prompt)}
+          <button class="icon-btn" id="speakBtn" style="width:34px;height:34px;font-size:15px;display:inline-flex;vertical-align:middle;margin-inline-start:8px;">🔊</button>
+        </div>
+        <div id="answerZone">${renderAnswerZone(q, idx, ans)}</div>
+        <div class="feedback-area" id="feedbackArea">${renderFeedback(ans)}</div>
+      </div>
+    </div>
+    <div class="nav-footer">
+      <button class="nav-btn nav-prev" id="prevBtn" ${idx===0?'disabled':''}>◀ السابق</button>
+      <button class="nav-btn nav-next" id="nextBtn">${idx===TOTAL-1? 'إنهاء الاختبار 🏁' : 'التالي ▶'}</button>
+    </div>
+  `;
+
+  document.getElementById('homeBtn').addEventListener('click', goHome);
+  document.getElementById('restartBtn').addEventListener('click', confirmRestart);
+  document.getElementById('speakBtn').addEventListener('click', ()=>speak(q.prompt));
+  const chirpBtn = document.getElementById('chirpBtn');
+  if(chirpBtn) chirpBtn.addEventListener('click', playChirp);
+  document.getElementById('prevBtn').addEventListener('click', ()=>{ if(idx>0){ state.current--; render(); }});
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    if(idx===TOTAL-1){ state.screen='result'; render(); }
+    else { state.current++; render(); }
+  });
+  document.querySelectorAll('.dot').forEach(d=>{
+    d.addEventListener('click', ()=>{ state.current = parseInt(d.dataset.jump); render(); });
+  });
+
+  if(q.type==='order' || q.type==='match') setupDrag(q, idx);
+}
+
+function lastFeedbackFace(){
+  const ans = state.answers[state.current];
+  if(!ans) return '😊';
+  return ans.correct ? '🤩' : '😅';
+}
+
+function renderFeedback(ans){
+  if(!ans) return '';
+  if(ans.correct){
+    const b = BADGE_EMOJIS[Math.floor(Math.random()*BADGE_EMOJIS.length)];
+    return `<div class="badge-pop">${b} أحسنت!</div>`;
+  }
+  return `<div class="wrong-text">❌ خطأ</div>`;
+}
+
+function renderAnswerZone(q, idx, ans){
+  if(q.type==='choice'){
+    const isShapeOptions = typeof q.options[0]==='object';
+    const wrapCls = isShapeOptions ? 'options options-shapes' : 'options';
+    return `<div class="${wrapCls}">${q.options.map((opt,i)=>{
+      let cls='option-btn' + (isShapeOptions ? ' option-btn-shape' : '');
+      if(ans && ans.selected===i) cls += ans.correct ? ' opt-correct' : ' opt-wrong';
+      const content = isShapeOptions
+        ? `<div class="shape shape-${opt.shape}" style="${shapeStyle(opt)}"></div>`
+        : escapeHtml(opt);
+      return `<button class="${cls}" data-choice="${i}">${content}</button>`;
+    }).join('')}</div>`;
+  }
+  if(q.type==='bool'){
+    const trueCls = 'option-btn' + (ans && ans.selected===true ? (ans.correct?' opt-correct':' opt-wrong') : '');
+    const falseCls = 'option-btn' + (ans && ans.selected===false ? (ans.correct?' opt-correct':' opt-wrong') : '');
+    return `<div class="bool-row">
+      <button class="${trueCls}" data-bool="true">✅ صح</button>
+      <button class="${falseCls}" data-bool="false">❌ خطأ</button>
+    </div>`;
+  }
+  if(q.type==='order' || q.type==='match'){
+    const zonesHtml = q.zones.map(z=>{
+      const label = z.label ? `<div class="zone-label">${escapeHtml(z.label)}</div>` : '';
+      return `<div class="zone" data-zone-id="${z.id}">${label}</div>`;
+    }).join('');
+    return `
+      <div class="drag-hint">${q.type==='order' ? '🖐️ اسحب القطع ورتّبها في الأماكن الصحيحة' : '🖐️ اسحب كل عنصر إلى المكان المناسب له'}</div>
+      <div class="zones-row" id="zonesRow">${zonesHtml}</div>
+      <div class="chips-tray" id="chipsTray"></div>
+    `;
+  }
+  return '';
+}
+
+/* choice / bool click handling via delegation set after render */
+document.addEventListener('click', function(e){
+  if(state.screen!=='test') return;
+  const idx = state.current;
+  const q = QUESTIONS[idx];
+  const choiceBtn = e.target.closest('[data-choice]');
+  if(choiceBtn && q.type==='choice'){
+    const i = parseInt(choiceBtn.dataset.choice);
+    state.answers[idx] = {correct: i===q.correct, selected:i};
+    updateAfterAnswer();
+    return;
+  }
+  const boolBtn = e.target.closest('[data-bool]');
+  if(boolBtn && q.type==='bool'){
+    const val = boolBtn.dataset.bool === 'true';
+    state.answers[idx] = {correct: val===q.correct, selected:val};
+    updateAfterAnswer();
+    return;
+  }
+});
+
+function updateAfterAnswer(){
+  const idx = state.current;
+  const q = QUESTIONS[idx];
+  const ans = state.answers[idx];
+  document.getElementById('answerZone').innerHTML = renderAnswerZone(q, idx, ans);
+  document.getElementById('feedbackArea').innerHTML = renderFeedback(ans);
+  const chip = document.querySelector('.child-chip .m');
+  if(chip) chip.textContent = lastFeedbackFace();
+  const dot = document.querySelector(`.dot[data-jump="${idx}"]`);
+  if(dot){
+    dot.classList.remove('correct','wrong');
+    dot.classList.add(ans.correct ? 'correct':'wrong');
+  }
+}
+
+/* ============ DRAG & DROP ============ */
+function shuffledChipIds(q){
+  if(!state.shuffles[q.id]){
+    const ids = q.chips.map(c=>c.id);
+    for(let i=ids.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [ids[i],ids[j]]=[ids[j],ids[i]];
+    }
+    state.shuffles[q.id]=ids;
+  }
+  return state.shuffles[q.id];
+}
+
+function setupDrag(q, idx){
+  const tray = document.getElementById('chipsTray');
+  const zonesRow = document.getElementById('zonesRow');
+  const saved = state.answers[idx];
+  const placement = (saved && saved.placement) ? saved.placement : {};
+
+  // build chip elements
+  const order = shuffledChipIds(q);
+  const chipEls = {};
+  order.forEach(cid=>{
+    const cdef = q.chips.find(c=>c.id===cid);
+    const el = document.createElement('div');
+    el.className='chip';
+    el.dataset.chipId = cid;
+    el.textContent = cdef.label;
+    chipEls[cid]=el;
+    attachChipDrag(el, q, idx);
+  });
+
+  // place chips: either in zone (if placement has them) or tray
+  q.zones.forEach(z=>{
+    const zoneEl = zonesRow.querySelector(`.zone[data-zone-id="${z.id}"]`);
+    const chipId = placement[z.id];
+    if(chipId && chipEls[chipId]){
+      zoneEl.appendChild(chipEls[chipId]);
+      zoneEl.dataset.filledBy = chipId;
+      zoneEl.classList.add('filled');
+      chipEls[chipId].dataset.zoneId = z.id;
+    }
+  });
+  order.forEach(cid=>{
+    if(!chipEls[cid].dataset.zoneId){
+      tray.appendChild(chipEls[cid]);
+    }
+  });
+}
+
+function attachChipDrag(chipEl, q, idx){
+  chipEl.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    const pointerId = e.pointerId;
+    const rect = chipEl.getBoundingClientRect();
+    const offsetX = e.clientX - rect.left;
+    const offsetY = e.clientY - rect.top;
+    const startX = rect.left, startY = rect.top;
+    chipEl.classList.add('dragging');
+    const parentBeforeDrag = chipEl.parentElement;
+    document.body.appendChild(chipEl);
+    chipEl.style.position='fixed';
+    chipEl.style.left = startX+'px';
+    chipEl.style.top = startY+'px';
+    chipEl.style.width = rect.width+'px';
+    chipEl.style.zIndex = 1000;
+    chipEl.style.pointerEvents='none';
+
+    function onMove(ev){
+      if(ev.pointerId!==pointerId) return;
+      chipEl.style.left = (ev.clientX-offsetX)+'px';
+      chipEl.style.top = (ev.clientY-offsetY)+'px';
+    }
+    function onUp(ev){
+      if(ev.pointerId!==pointerId) return;
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
+      chipEl.classList.remove('dragging');
+      chipEl.style.position='';
+      chipEl.style.left='';
+      chipEl.style.top='';
+      chipEl.style.width='';
+      chipEl.style.zIndex='';
+      chipEl.style.pointerEvents='';
+
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const zoneEl = under ? under.closest('.zone') : null;
+      handleDrop(q, idx, chipEl, zoneEl, parentBeforeDrag);
+    }
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onUp);
+  });
+}
+
+function handleDrop(q, idx, chipEl, zoneEl, fallbackParent){
+  const chipId = chipEl.dataset.chipId;
+  const prevZoneId = chipEl.dataset.zoneId;
+  const tray = document.getElementById('chipsTray');
+  const zonesRow = document.getElementById('zonesRow');
+
+  function clearZoneOccupancy(zoneId, exceptChipId){
+    if(!zoneId) return;
+    const zEl = zonesRow.querySelector(`.zone[data-zone-id="${zoneId}"]`);
+    if(zEl && zEl.dataset.filledBy===exceptChipId){
+      delete zEl.dataset.filledBy;
+      zEl.classList.remove('filled');
+    }
+  }
+
+  if(zoneEl && zonesRow.contains(zoneEl)){
+    const zoneId = zoneEl.dataset.zoneId;
+    const occupantId = zoneEl.dataset.filledBy;
+    if(occupantId && occupantId!==chipId){
+      const occupantEl = document.querySelector(`.chip[data-chip-id="${occupantId}"]`);
+      if(occupantEl){ tray.appendChild(occupantEl); delete occupantEl.dataset.zoneId; }
+    }
+    clearZoneOccupancy(prevZoneId, chipId);
+    zoneEl.innerHTML='';
+    zoneEl.appendChild(chipEl);
+    zoneEl.dataset.filledBy = chipId;
+    zoneEl.classList.add('filled');
+    chipEl.dataset.zoneId = zoneId;
+  } else {
+    clearZoneOccupancy(prevZoneId, chipId);
+    delete chipEl.dataset.zoneId;
+    tray.appendChild(chipEl);
+  }
+  checkDragCompletion(q, idx);
+}
+
+function checkDragCompletion(q, idx){
+  const zonesRow = document.getElementById('zonesRow');
+  const zoneEls = zonesRow.querySelectorAll('.zone');
+  let allFilled = true;
+  const placement = {};
+  zoneEls.forEach(z=>{
+    if(z.dataset.filledBy){ placement[z.dataset.zoneId]=z.dataset.filledBy; }
+    else allFilled=false;
+  });
+  if(!allFilled){
+    state.answers[idx] = null;
+    document.getElementById('feedbackArea').innerHTML='';
+    const dot = document.querySelector(`.dot[data-jump="${idx}"]`);
+    if(dot) dot.classList.remove('correct','wrong');
+    const chip = document.querySelector('.child-chip .m');
+    if(chip) chip.textContent='😊';
+    return;
+  }
+  let correct = true;
+  if(q.type==='order'){
+    q.zones.forEach((z,i)=>{
+      if(placement[z.id]!==q.correctSequence[i]) correct=false;
+    });
+  } else if(q.type==='match'){
+    q.chips.forEach(c=>{
+      const zoneId = Object.keys(placement).find(zid=>placement[zid]===c.id);
+      if(zoneId!==c.correctZone) correct=false;
+    });
+  }
+  state.answers[idx] = {correct, placement};
+  document.getElementById('feedbackArea').innerHTML = renderFeedback(state.answers[idx]);
+  const chipFace = document.querySelector('.child-chip .m');
+  if(chipFace) chipFace.textContent = correct ? '🤩':'😅';
+  const dot = document.querySelector(`.dot[data-jump="${idx}"]`);
+  if(dot){
+    dot.classList.remove('correct','wrong');
+    dot.classList.add(correct?'correct':'wrong');
+  }
+}
+
+/* ============ NAV ACTIONS ============ */
+function goHome(){
+  if(confirm('هل تريد العودة إلى الصفحة الرئيسية؟ سيتم فقد التقدم الحالي.')){
+    state.screen='start';
+    resetAnswers();
+    state.name='';
+    render();
+  }
+}
+function confirmRestart(){
+  if(confirm('هل تريد إعادة الاختبار من البداية؟')){
+    resetAnswers();
+    state.screen='test';
+    render();
+  }
+}
+
+/* ============ RENDER: RESULT ============ */
+function renderResult(){
+  const app = document.getElementById('app');
+  const s = computeScore();
+  const circumference = 2*Math.PI*54;
+  const dash = (s.percent/100)*circumference;
+  let msg = 'أداء رائع! 🎉';
+  if(s.percent<50) msg = 'محاولة جيدة! يمكن التحسن أكثر 💪';
+  else if(s.percent<80) msg = 'أداء جيد جدًا! 👏';
+
+  app.innerHTML = `
+    <div class="result-wrap">
+      <div class="trophy">${s.percent>=80?'🏆':(s.percent>=50?'🎖️':'🌱')}</div>
+      <div class="result-name">${escapeHtml(state.name)}</div>
+      <div class="result-sub">${msg}</div>
+
+      <div class="ring-wrap">
+        <svg width="150" height="150" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#eef0f4" stroke-width="12"/>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#grad)" stroke-width="12"
+            stroke-linecap="round" stroke-dasharray="${dash} ${circumference}"
+            transform="rotate(-90 60 60)"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3dbdb5"/>
+              <stop offset="100%" stop-color="#ff6b6b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-percent"><b>${s.percent}%</b><span>النسبة المئوية</span></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card stat-correct"><div class="stat-num">${s.correct}</div><div class="stat-label">إجابات صحيحة ✅</div></div>
+        <div class="stat-card stat-wrong"><div class="stat-num">${s.wrong + s.unanswered}</div><div class="stat-label">إجابات خاطئة ❌</div></div>
+        <div class="stat-card stat-percent"><div class="stat-num">${TOTAL}</div><div class="stat-label">إجمالي الأسئلة</div></div>
+      </div>
+
+      <div class="result-badges">${Array.from({length:Math.min(5,Math.ceil(s.correct/6))}).map(()=>BADGE_EMOJIS[Math.floor(Math.random()*BADGE_EMOJIS.length)]).join(' ')}</div>
+
+      <div class="result-actions">
+        <button class="btn-restart" id="resRestart">🔄 إعادة الاختبار</button>
+        <button class="btn-home" id="resHome">🏠 الرئيسية</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('resRestart').addEventListener('click', ()=>{
+    resetAnswers();
+    state.screen='test';
+    render();
+  });
+  document.getElementById('resHome').addEventListener('click', ()=>{
+    state.screen='start';
+    resetAnswers();
+    state.name='';
+    render();
+  });
+}
+
+/* ============ MAIN RENDER ============ */
+function render(){
+  if(state.screen==='start') renderStart();
+  else if(state.screen==='test') renderTest();
+  else if(state.screen==='result') renderResult();
+}
+render();
+</script>
+</body>
+</html>
